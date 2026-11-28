@@ -2,7 +2,17 @@
 
 CampusLab Agent reviews software license requests for student project teams. It checks seat availability, calculates the annual cost from a sample catalog, retrieves the relevant policy passages, and shows when a person needs to sign off. The CLI reports the reasons, policy excerpts and an ordered tool trace.
 
-## Quick demo
+## Browser demo
+
+Edit the annual budget or the number of seats, run a review, and inspect the policy evidence and tool trace. The browser demo runs the same Python rules as the offline CLI.
+
+To launch it locally, run this from the repository root and open [http://localhost:8000](http://localhost:8000).
+
+```sh
+python3 web_server.py
+```
+
+## Command-line demo
 
 Requires Python 3.10 or newer. The default demo runs offline with Python's standard library.
 

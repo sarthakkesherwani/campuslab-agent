@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review software license requests with budget checks, policy evidence, and an inspectable tool trace.">
+  <meta name="theme-color" content="#10151c">
+  <title>CampusLab Agent — Software license review</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/site.css">
+  <script src="/demo.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/" aria-label="CampusLab Agent home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>CampusLab <span>Agent</span></a>
+      <a class="source-link" href="https://github.com/sarthakkesherwani/campuslab-agent">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">Software license <span>review</span></h1>
+        <p>Check annual cost, seat availability, and required sign-offs before a request moves forward.</p>
+      </div>
+      <span class="mode"><i aria-hidden="true"></i> Rules mode · Sample data</span>
+    </section>
+
+    <div class="desk">
+      <section class="panel request-panel" aria-labelledby="request-title">
+        <div class="panel-head">
+          <h2 id="request-title">License request</h2>
+          <p>Start with an example or enter your own request.</p>
+        </div>
+        <form id="review-form">
+          <fieldset id="request-fields" disabled aria-label="Request details">
+            <div class="field">
+              <label for="scenario">Example scenario</label>
+              <select id="scenario"><option value="">Loading scenarios…</option></select>
+            </div>
+            <div class="field">
+              <label for="purpose">Request purpose</label>
+              <textarea id="purpose" rows="3" maxlength="500" required placeholder="What will the software be used for?"></textarea>
+            </div>
+            <div class="field">
+              <label for="budget">Annual budget</label>
+              <div class="currency-field"><span aria-hidden="true">₹</span><input id="budget" type="number" min="1" max="1000000" step="1" required></div>
+            </div>
+            <div class="plans-head">
+              <div><h3>Requested plans</h3><p id="plan-help">Choose a catalog code or enter a vendor code.</p></div>
+              <button class="secondary add-plan" id="add-plan" type="button">+ Add plan</button>
+            </div>
+            <div id="plans"></div>
+            <datalist id="catalog-options"></datalist>
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+            <button class="run" type="submit" id="run-review">Run review <span aria-hidden="true">→</span></button>
+          </fieldset>
+        </form>
+      </section>
+
+      <section class="panel result-panel" aria-labelledby="result-title" aria-busy="true">
+        <div class="panel-head result-head">
+          <div><h2 id="result-title">Review result</h2><p id="result-hint">Preparing the example request…</p></div>
+          <button class="secondary" id="download" type="button" disabled>↓ JSON</button>
+        </div>
+        <div id="result-body" hidden>
+          <div id="verdict" class="verdict" aria-live="polite">
+            <span id="verdict-symbol" class="verdict-symbol" aria-hidden="true"></span>
+            <div><p class="verdict-label">Recommendation</p><h3 id="verdict-title"></h3></div>
+          </div>
+          <div id="metrics" class="metrics"></div>
+          <div id="budget-bar" class="budget-track" aria-hidden="true" hidden><div></div></div>
+          <div id="result-tabs" class="tabs" aria-label="Review details">
+            <button type="button" data-panel="decision" aria-pressed="true">Decision</button>
+            <button type="button" data-panel="evidence" aria-pressed="false">Policy evidence</button>
+            <button type="button" data-panel="trace" aria-pressed="false">Tool trace</button>
+          </div>
+          <div id="result-detail" class="result-detail"></div>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <span>Demo recommendations are based on fictional plans and policies.</span>
+      <a href="https://github.com/sarthakkesherwani/campuslab-agent#run-the-model-driven-agent">Run with a local Ollama model ↗</a>
+    </footer>
+  </main>
+</body>
+</html>
