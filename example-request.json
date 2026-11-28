@@ -1,0 +1,8 @@
+{
+  "purpose": "Set up coding and documentation workspaces for two student developers.",
+  "budget_inr": 3000,
+  "items": {
+    "IDE-EDU": 2,
+    "DOCS-EDU": 2
+  }
+}

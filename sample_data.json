@@ -1,0 +1,44 @@
+{
+  "catalog": [
+    {"sku": "IDE-EDU", "name": "Developer IDE classroom license", "unit_inr": 750, "available_seats": 18, "restricted": false},
+    {"sku": "DOCS-EDU", "name": "Technical documentation workspace", "unit_inr": 450, "available_seats": 30, "restricted": false},
+    {"sku": "DESIGN-EDU", "name": "Interface design workspace", "unit_inr": 320, "available_seats": 12, "restricted": false},
+    {"sku": "AI-CLOUD", "name": "Cloud AI workspace with external processing", "unit_inr": 380, "available_seats": 8, "restricted": true},
+    {"sku": "CI-TEAM", "name": "Continuous integration team license", "unit_inr": 2400, "available_seats": 6, "restricted": false}
+  ],
+  "policy": {
+    "review_threshold_inr": 5000,
+    "documents": [
+      {"id": "LAB-01", "topic": "budget", "title": "Annual budget", "excerpt": "Compare the annual license cost with the declared annual budget. A total above budget must be revised before review."},
+      {"id": "LAB-02", "topic": "approval", "title": "Budget owner sign-off", "excerpt": "Annual totals above ₹5,000 require budget owner sign-off before a request can move forward."},
+      {"id": "LAB-03", "topic": "restricted", "title": "External data processing", "excerpt": "Plans marked for external data processing require data steward sign-off before a request can move forward."},
+      {"id": "LAB-04", "topic": "availability", "title": "Catalog and seat availability", "excerpt": "Every submitted plan code must be in the software catalog and have enough seats available."}
+    ]
+  },
+  "scenarios": {
+    "developer-tools": {
+      "expected": "ready_for_review",
+      "request": {"purpose": "Set up coding and documentation workspaces for two student developers.", "budget_inr": 3000, "items": {"IDE-EDU": 2, "DOCS-EDU": 2}}
+    },
+    "tight-budget": {
+      "expected": "over_budget",
+      "request": {"purpose": "Set up coding and documentation workspaces for three student developers.", "budget_inr": 3000, "items": {"IDE-EDU": 3, "DOCS-EDU": 3}}
+    },
+    "cloud-data-review": {
+      "expected": "approval_required",
+      "request": {"purpose": "Set up a cloud AI workspace and a shared design workspace for a prototype.", "budget_inr": 1200, "items": {"AI-CLOUD": 2, "DESIGN-EDU": 1}}
+    },
+    "budget-owner-review": {
+      "expected": "approval_required",
+      "request": {"purpose": "Give three project teams access to continuous integration tools.", "budget_inr": 8000, "items": {"CI-TEAM": 3}}
+    },
+    "seat-shortage": {
+      "expected": "needs_information",
+      "request": {"purpose": "Provide continuous integration access to a large cohort.", "budget_inr": 25000, "items": {"CI-TEAM": 9}}
+    },
+    "unknown-plan": {
+      "expected": "needs_information",
+      "request": {"purpose": "Request a new subscription using a vendor-supplied plan code.", "budget_inr": 1000, "items": {"VENDOR-NEW": 1}}
+    }
+  }
+}
